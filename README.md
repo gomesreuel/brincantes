@@ -1,5 +1,7 @@
 # Brincantes
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25736769.svg)](https://doi.org/10.5281/zenodo.25736769)
+
 **Monte a brincadeira da sua turma: folguedos de Alagoas, Pernambuco e Sergipe na aula de Arte.**
 
 Brincantes é um aplicativo web gratuito para estudar e recriar folguedos no Ensino Médio. O grupo escolhe uma manifestação, junta as figuras, estuda os figurinos, desenha a roda ou o cortejo, vê a animação e baixa o documento do grupo.
@@ -42,6 +44,10 @@ Encontrou um erro sobre o seu grupo? Escreva para reuel.aulas@gmail.com.
 ## Apps irmãos
 
 [Alinhavo](https://gomesreuel.github.io/alinhavo/) (figurino) · [Marcação](https://gomesreuel.github.io/marcacao/) (cenas curtas) · [Todas as ferramentas do MODA](https://gomesreuel.github.io/moda/)
+
+## Como citar
+
+Silva, Reuel Gomes da. *Brincantes: criação de folguedos e brincadeiras populares na aula de Arte*. Zenodo. DOI: [10.5281/zenodo.25736769](https://doi.org/10.5281/zenodo.25736769) (todas as versões).
 
 ## Licença
 
