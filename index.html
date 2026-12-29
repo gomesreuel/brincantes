@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brincantes</title>
+<meta name="claude:search" content="Aplicativo em português para montar folguedos na aula de Arte. A pessoa escolhe uma entre mais de quarenta manifestações de Alagoas, Pernambuco e Sergipe ou cria a da turma, define figuras e figurinos, arrasta os brincantes numa roda, cordão ou cortejo, vê a animação, escreve as partes e toadas e baixa um documento do grupo. Visual amarelo com figuras de papel vestidas para a festa, como um teatro de brinquedo.">
+<meta name="description" content="Monte a brincadeira da turma: folguedos de Alagoas, Pernambuco e Sergipe na aula de Arte.">
+<meta name="theme-color" content="#0b4032">
+<meta property="og:title" content="Brincantes: folguedos na aula de Arte">
+<meta property="og:description" content="Escolha um folguedo, junte as figuras, desenhe a roda ou o cortejo e veja a brincadeira andar.">
+<meta property="og:image" content="https://gomesreuel.github.io/brincantes/og.png">
+<meta property="og:url" content="https://gomesreuel.github.io/brincantes/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10201b);--ink:light-dark(#22110d,#f6f1e4);--mute:light-dark(#655650,#b9c4bb);--card:light-dark(#fff,#182c25);--soft:light-dark(#fff1c9,#20382f);--line:light-dark(#e6d9b8,#34503f);--sol:#f6b71d;--mata:#0b4032;--enc:#c8202f;--enct:light-dark(#b01826,#ff9a92)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.6vw,42px)}h3{font-size:21px}p{margin:0}
+a{color:inherit}button,input,select,textarea{font:inherit;font-size:16px;color:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #2f7fe0;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;text-decoration:none}
+.bt.p{background:var(--enc);border-color:var(--enc);color:#fff}.bt[aria-pressed=true]{background:var(--mata);border-color:var(--mata);color:#fff}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card)}textarea{min-height:78px;resize:vertical}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}label input,label textarea,label select{font-weight:400}
+.mute{color:var(--mute)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sol);color:#2a0f0a;overflow:hidden;position:relative}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;padding-block:14px}
+.hd h1{font-size:34px;display:flex;align-items:center;gap:10px}.hd h1 svg{width:42px;height:42px}
+.hd nav{display:flex;gap:4px 18px;flex-wrap:wrap;font-weight:700}.hd nav a{padding:10px 0}
+.hero{display:grid;gap:12px;padding-block:14px 0}.hero p.t{font:400 clamp(34px,5.6vw,58px)/1.02 Caprasimo,Georgia,serif;max-width:17ch}.hero p.s{max-width:56ch;font-size:18px;font-weight:600}
+.fila{display:flex;align-items:flex-end;justify-content:center;margin:6px -40px 0;height:clamp(150px,24vw,290px)}
+.fila img{height:100%;width:auto;flex:none;margin-inline:-1.1vw;animation:bal 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.fila img:nth-child(2n){animation-delay:-.8s}.fila img:nth-child(3n){animation-delay:-1.2s}
+@keyframes bal{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) translateY(-5px)}}
+#folha{overflow-wrap:anywhere}.chao{height:14px;background:var(--mata)}
+@media(max-width:600px){.hd h1{font-size:28px}.hero p.t{font-size:36px}.fila{height:165px;justify-content:flex-start;margin-left:-20px}.fila img{margin-inline:-16px}}
+</style>
+<header>
+  <div class="wrap hd">
+    <h1><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0b4032"/><g id="logo"></g></svg>Brincantes</h1>
+    <nav aria-label="Apps irmãos"><a href="https://gomesreuel.github.io/marcacao/">Marcação</a><a href="https://gomesreuel.github.io/alinhavo/">Alinhavo</a><a href="#sobre" data-ir="sobre">Fontes e uso</a><button class="bt p" id="instalar" hidden>Instalar o app</button></nav>
+  </div>
+  <div id="hero"><div class="wrap hero"><p class="t">Monte a brincadeira da sua turma</p><p class="s">Escolha um folguedo de Alagoas, Pernambuco ou Sergipe, junte as figuras, desenhe a roda ou o cortejo e veja a brincadeira andar.</p></div><div class="fila" id="fila" aria-hidden="true"></div></div>
+  <div class="chao"></div>
+</header>
+
+<style>
+#passos{position:sticky;top:0;z-index:20;background:var(--mata);color:#fff}
+#passos ol{list-style:none;margin:0;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#passos li{flex:1 0 auto}
+#passos button{width:100%;min-height:46px;display:flex;gap:9px;align-items:center;justify-content:center;border:0;border-radius:12px;background:transparent;color:#fff;font-weight:700;padding:6px 12px;white-space:nowrap}
+#passos b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff26;font-size:15px}
+#passos button[aria-current=step]{background:var(--sol);color:#2a0f0a}#passos button[aria-current=step] b{background:#2a0f0a;color:#fff}
+section{padding-block:28px 40px}.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:18px}.cab p{max-width:64ch;margin-top:6px}
+.prox{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:30px;padding-top:18px;border-top:2px solid var(--line)}.prox .p{font-size:18px;padding-inline:22px}
+@media(max-width:600px){.prox .p{flex:1 1 100%;order:-1}}
+</style>
+<div id="passos"><div class="wrap"><ol id="pl"></ol></div></div>
+
+<main>
+<style>
+.f1{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.fg{position:relative;border:0;border-radius:18px;color:#fff;text-align:left;padding:14px 14px 0;height:228px;overflow:hidden;display:flex;flex-direction:column}
+.fg strong{font:400 21px/1.08 Caprasimo,serif}.fg small{font-size:13.5px;line-height:1.3;margin-top:4px;opacity:.95}
+.fg span{display:flex;justify-content:center;margin-top:auto;height:126px}.fg img{height:150px;margin-inline:-14px}
+.fg[aria-pressed=true]{outline:5px solid var(--sol);outline-offset:-1px}.fg[aria-pressed=true]::after{content:"Escolhido";position:absolute;right:8px;bottom:8px;background:var(--sol);color:#2a0f0a;font-weight:800;font-size:13px;border-radius:8px;padding:3px 8px}
+.filt{display:grid;gap:8px;width:100%}.gr h3{grid-column:1/-1;font-size:26px;margin-top:10px}
+#ficha{background:var(--soft);border-radius:20px;padding:22px;display:grid;gap:14px;position:sticky;top:72px;max-height:calc(100vh - 88px);overflow-y:auto}
+#ficha h2{font-size:32px}#ficha h3{font-size:18px;margin-bottom:3px}#ficha ul{margin:4px 0 0;padding-left:20px}
+.cui{background:var(--enc);color:#fff;border-radius:14px;padding:14px 16px}
+@media(max-width:900px){.f1{grid-template-columns:minmax(0,1fr)}#ficha{position:static;max-height:none}}
+@media(max-width:480px){.gr{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{height:214px;padding:12px 10px 0}.fg strong{font-size:18px}.fg img{height:132px;margin-inline:-20px}.fg span{height:112px}}
+</style>
+<section class="wrap" id="s1"><div class="cab"><div><h2>Folguedo</h2><p class="mute">Escolham uma manifestação para estudar e recriar, ou inventem a da turma.</p></div><div class="filt"><div class="row" id="ufs" role="group" aria-label="Estado"></div><div class="row" id="ciclos" role="group" aria-label="Época da festa"></div></div></div>
+ <div class="f1"><div class="gr" id="folgs"></div><div id="ficha"></div></div><div class="prox" data-p="1"></div></section>
+
+<style>
+.fgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.fc{border:2px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
+.fc .im{background:var(--soft);height:176px;display:flex;justify-content:center;align-items:flex-end}.fc .im img{height:168px}
+.fc.off .im img{opacity:.28}.fc .tx{padding:12px 14px;display:grid;gap:4px;flex:1;align-content:start}.fc p{font-size:14.5px;line-height:1.4}
+.fc .em{font-size:13px;font-weight:700;color:var(--enct)}
+.fc .em.ok{color:light-dark(#0b6b4f,#8fd9b4)}.qt{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;border-top:2px solid var(--line);font-weight:800;font-size:19px}.qt button{border:0;background:none;height:48px;font-size:26px;font-weight:700}
+.nova{border:2px dashed var(--line);border-radius:18px;padding:18px;margin-top:16px}.nova summary{font-weight:800;cursor:pointer;min-height:30px}.nova form{display:grid;gap:12px;margin-top:12px;grid-template-columns:1fr 1fr}.nova form>*{grid-column:span 2}.nova form>label{grid-column:auto}
+.esc{display:flex;gap:6px;overflow-x:auto;padding:4px}.esc button{flex:none;border:3px solid transparent;border-radius:12px;background:var(--soft);padding:4px}.esc img{height:92px;display:block}.esc button[aria-pressed=true]{border-color:var(--enc)}
+@media(max-width:600px){.fgs{grid-template-columns:1fr 1fr;gap:10px}.fc .im{height:140px}.fc .im img{height:134px}.fc .tx{padding:10px}.nova form{grid-template-columns:1fr}.nova form>*,.nova form>label{grid-column:auto}}
+</style>
+<section class="wrap" id="s2" hidden><div class="cab"><div><h2>Figuras</h2><p class="mute">Quem brinca e o que cada um faz. Ajustem as quantidades ao tamanho do grupo.</p></div><p id="tot" style="font-size:18px;font-weight:800" aria-live="polite"></p></div>
+ <div class="fgs" id="figs"></div>
+ <details class="nova"><summary>Criar outra figura</summary><form id="fnova"><label>Nome da figura<input id="nvn" maxlength="40" required></label><label>O que ela faz<input id="nvf" maxlength="140"></label><div><b>Aparência</b><div class="esc" id="nvi" role="group" aria-label="Aparência"></div></div><button class="bt p">Juntar ao grupo</button></form></details><div class="prox" data-p="2"></div></section>
+
+<style>
+.f3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.gd{background:var(--sol);border-radius:24px;display:flex;justify-content:center;align-items:flex-end;height:min(66vh,560px);overflow:hidden;position:relative}.gd>img{height:96%}.gd .var{position:absolute;right:8px;top:8px;display:grid;gap:6px;z-index:2}.gd .var button{border:3px solid transparent;border-radius:12px;background:#fff8;padding:2px}.gd .var button[aria-pressed=true]{border-color:var(--enc);background:#fff}.gd .var img{height:70px;margin:0;display:block}.gd::after{content:"";position:absolute;inset:auto 0 0;height:9%;background:var(--mata)}.gd>img{position:relative;z-index:1;margin-bottom:12px}
+.tf{display:grid;gap:14px}.tf h3{font-size:30px}
+@media(max-width:800px){.f3{grid-template-columns:1fr;gap:16px}.gd{height:330px}}
+</style>
+<section class="wrap" id="s3" hidden><div class="cab"><div><h2>Figurino</h2><p class="mute">Os trajes vêm do Alinhavo ou foram criados para este app. Anotem quem veste e com que material o grupo vai fazer.</p></div></div>
+ <div class="esc" id="f3e" role="group" aria-label="Figuras do grupo" style="margin-bottom:14px"></div><div class="f3"><div class="gd" id="f3g"></div><div class="tf" id="f3t"></div></div><div class="prox" data-p="3"></div></section>
+
+<style>
+.pts{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px}.pts button{flex:none;max-width:230px;text-align:left}.pts b{font:400 19px Caprasimo,serif}
+.f4{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.pal{position:relative;border-radius:18px;overflow:hidden;background:#d9a35b}.pal canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}.pal.via canvas{touch-action:none;cursor:crosshair}
+.leg{position:absolute;left:10px;top:10px;max-width:75%;background:#0b4032;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px;line-height:1.3}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lado{display:grid;gap:16px}.lado h3{font-size:18px;margin-bottom:6px}
+.fm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.fm button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 2px 5px;font-size:13px;font-weight:700;line-height:1.15}.fm svg{width:100%;height:34px;display:block}.fm circle{fill:currentColor}.fm button[aria-pressed=true]{background:var(--mata);color:#fff;border-color:var(--mata)}
+.quem{display:flex;flex-wrap:wrap;gap:6px}.quem button{min-height:40px;border:2px solid var(--line);border-radius:20px;background:none;padding:4px 12px;font-weight:600;font-size:14.5px;color:var(--mute);text-decoration:line-through}.quem button[aria-pressed=true]{background:var(--soft);color:var(--ink);text-decoration:none}
+@media(max-width:940px){.f4{grid-template-columns:1fr}.fm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#mini{position:fixed;right:10px;top:66px;z-index:19;width:148px;border:3px solid var(--sol);border-radius:12px;overflow:hidden;padding:0;background:#d9a35b;box-shadow:0 4px 14px #0005}#mini canvas{width:100%;display:block}
+</style>
+<section class="wrap" id="s4" hidden><div class="cab"><div><h2>Roda e cortejo</h2><p class="mute">Para cada parte, escolham a formação e o movimento. Arrastem um brincante para mudá-lo de lugar.</p></div><button class="bt p" id="toca" style="font-size:18px">Ver a brincadeira</button></div>
+ <div class="pts" id="p4" role="group" aria-label="Partes da brincadeira"></div>
+ <div class="f4"><div><div class="pal" id="pal"><canvas id="cv" width="1000" height="640" tabindex="0" aria-label="Espaço da brincadeira. Use Tab para focar, vírgula e ponto para escolher um brincante e as setas para movê-lo."></canvas><div class="leg" id="leg" aria-live="polite"></div></div>
+ <div class="bar"><button class="bt" id="desf">Desfazer</button><button class="bt" id="refz">Refazer</button><button class="bt" id="via" aria-pressed="false">Desenhar percurso</button><button class="bt" id="nomes" aria-pressed="true">Nomes</button></div><p class="mute" id="dica" style="margin-top:8px"></p></div>
+ <div class="lado"><div><h3>Formação</h3><div class="fm" id="fm"></div></div><div><h3>Movimento</h3><div class="row" id="mv"></div></div><div><h3>Quem está em cena</h3><div class="quem" id="quem"></div></div><label>Lugar<select id="local"><option value="rua">Rua da cidade</option><option value="terreiro">Terreiro</option><option value="adro">Praça da igreja</option><option value="escola">Pátio da escola</option></select></label></div></div><div class="prox" data-p="4"></div></section>
+
+<style>
+.pt{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;border-top:2px solid var(--line);padding-block:20px}.pt>div:first-child canvas{width:100%;border-radius:14px;display:block}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cp .w{grid-column:span 2}
+.sel{display:inline-block;font-size:13.5px;font-weight:800;border-radius:8px;padding:2px 9px;background:var(--mata);color:#fff}.sel.t{background:var(--soft);color:var(--ink)}
+@media(max-width:760px){.pt{grid-template-columns:1fr}.cp{grid-template-columns:1fr}.cp .w{grid-column:auto}}
+</style>
+<section class="wrap" id="s5" hidden><div class="cab"><div><h2>Partes da brincadeira</h2><p class="mute" id="nota5"></p></div></div><div id="pts"></div><button class="bt" id="mais">Acrescentar parte</button><div class="prox" data-p="5"></div></section>
+
+<style>
+.f6{display:grid;grid-template-columns:330px minmax(0,1fr);gap:26px;align-items:start}.fm6{display:grid;gap:12px}
+#folha{background:#fff;color:#22110d;border:2px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,44px)}#folha h2{font-size:34px}#folha h3{margin:26px 0 8px;font-size:23px;color:#a81623}#folha canvas{width:100%;max-width:560px;border-radius:8px;display:block;margin:6px 0}#folha h4{margin:16px 0 4px;font-size:17px}#folha ul{padding-left:20px;margin:4px 0}#folha .fi{display:flex;flex-wrap:wrap;gap:14px}#folha figure{margin:0;width:128px;font-size:14px;line-height:1.3}#folha figure img{height:150px;display:block}
+.gv{border-top:2px solid var(--line);padding-top:14px;display:grid;gap:8px}.gv li{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:4px 0}.gv ul{list-style:none;margin:0;padding:0}
+@media(max-width:860px){.f6{grid-template-columns:1fr}}
+@media print{header,#passos,.fm6,.prox,#sobre,.cab,#mini,#toast{display:none!important}.f6{display:block}#folha{border:0;padding:0}}
+</style>
+<section class="wrap" id="s6" hidden><div class="cab"><div><h2>Prancha do grupo</h2><p class="mute">O documento para entregar e a imagem para mandar no WhatsApp.</p></div></div>
+ <div class="f6"><div class="fm6"><label>Nome da brincadeira<input id="d_nome" maxlength="80"></label><label>Turma<input id="d_turma" maxlength="60"></label><label>Quem fez<textarea id="d_grupo" maxlength="800"></textarea></label><label>Professor ou professora<input id="d_prof" maxlength="80"></label><label>O que aprendemos com o folguedo<textarea id="d_apr" maxlength="1200"></textarea></label><label>O que criamos ou mudamos, e por quê<textarea id="d_mud" maxlength="1200"></textarea></label>
+ <button class="bt p" id="bword">Baixar em Word</button><button class="bt" id="bimg">Baixar imagem</button><button class="bt" id="btxt">Copiar o texto</button><p id="m6" class="mute" aria-live="polite"></p>
+ <div class="gv"><h3>Neste aparelho</h3><button class="bt" id="gua">Guardar esta brincadeira</button><ul id="lst"></ul><details><summary>Levar para outro aparelho</summary><div class="fm6" style="margin-top:8px"><button class="bt" id="cod">Copiar o código</button><label>Colar um código<textarea id="codi"></textarea></label><button class="bt" id="abc">Abrir o código</button></div></details></div></div>
+ <article id="folha"></article></div><div class="prox" data-p="6"></div></section>
+
+<style>
+#sobre{background:var(--soft)}#sobre .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px 36px;margin-top:16px}#sobre h3{margin-bottom:6px}#sobre li{margin-bottom:7px;overflow-wrap:anywhere}#sobre ul,#sobre ol{padding-left:20px;margin:0}
+</style>
+<section id="sobre"><div class="wrap"><h2>Fontes e uso em aula</h2><div class="g">
+ <div><h3>De onde vêm as informações</h3><p>As figuras, os instrumentos e as partes vêm de fontes publicadas. Quando a fonte não descreve algo, o app diz isso e transforma a falta em pergunta para o grupo. As partes marcadas como sugestão foram escritas para a aula.</p><p style="margin-top:10px">Formações e movimentos são proposta do app, salvo quando o texto da parte cita roda, filas, cordões, pares ou cortejo.</p></div>
+ <div><h3>Figurinos</h3><p>Quando uma fonte descreve o traje, a figura traz o aviso Traje descrito em fonte e diz de onde veio. Nos outros casos, o desenho é proposta do app, nas cores e nas peças do grupo: serve para começar, não para substituir a conversa com quem brinca.</p></div>
+ <div><h3>Toadas</h3><p>O app não traz letras. As fontes consultadas não as publicam com autoria, e uma toada tem dono: um mestre, um grupo, uma comunidade. Criem a de vocês ou registrem quem ensinou.</p></div>
+ <div><h3>Em seis aulas</h3><ol><li>Escolher o folguedo e ler a ficha.</li><li>Conversar com um brincante, ou alguém da família, usando as perguntas.</li><li>Repartir as figuras e planejar os figurinos.</li><li>Riscar a roda e o cortejo no chão da escola.</li><li>Criar as toadas e ensaiar as partes.</li><li>Brincar e conversar sobre o que aprenderam.</li></ol></div>
+ <div><h3>O que ainda não entrou</h3><p>As fontes lidas citam estes folguedos sem descrevê-los: Torés, Rodas de Adulto e Ursos de Carnaval, em Alagoas; bacamarteiros, coco e pastoril profano, em Pernambuco. A Cobra Jararaca, de Coruripe, ficou de fora porque a brincadeira inclui pedir bebida. O Baile do Menino Deus é uma peça com autores, que só pode ser encenada com autorização.</p></div>
+ <div style="grid-column:1/-1"><h3>Fontes consultadas</h3><ul id="fts" style="columns:2 320px;column-gap:36px"></ul></div>
+ <p class="mute" style="grid-column:1/-1">Brincantes, versão 1.0.0, dezembro de 2026. Reuel Gomes da Silva, com mediação do Claude (Anthropic). <span id="cita"></span>Contato: reuel.aulas@gmail.com</p></div></div></section>
+</main>
+<style>#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:40;background:#2a0f0a;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px);font-weight:600}#toast button{background:var(--sol);color:#2a0f0a;border:0;border-radius:10px;min-height:40px;padding:4px 14px;font-weight:800}</style>
+<button id="mini" hidden aria-label="Voltar ao desenho"><canvas width="296" height="189"></canvas></button>
+<div id="toast" role="status" hidden><span></span><button></button></div>
+<script src="figuras.js"></script>
+<script src="figuras-al.js"></script>
+<script src="figuras-pe.js"></script>
+<script src="figuras-novas.js"></script>
+<script src="dados.js"></script>
+<script src="dados-al-pe.js"></script>
+<script src="trajes.js"></script>
+<script src="palco.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

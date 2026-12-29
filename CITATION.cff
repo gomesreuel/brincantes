@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Se usar este aplicativo, cite-o assim."
+title: "Brincantes: criação de folguedos e brincadeiras populares na aula de Arte"
+type: software
+authors:
+  - family-names: "Silva"
+    given-names: "Reuel Gomes da"
+    email: "reuel.aulas@gmail.com"
+license: MIT
+url: "https://gomesreuel.github.io/brincantes/"
+repository-code: "https://github.com/gomesreuel/brincantes"
+version: "1.0.0"
+date-released: "2026-12-28"
+keywords:
+  - folguedos
+  - cultura popular
+  - ensino de arte
+  - Alagoas
+  - Pernambuco
+  - Sergipe
+  - Ensino Médio

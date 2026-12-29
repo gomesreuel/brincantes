@@ -1,0 +1,24 @@
+{
+  "title": "Brincantes: criação de folguedos e brincadeiras populares na aula de Arte",
+  "upload_type": "software",
+  "description": "<p>Aplicativo web gratuito para estudar e recriar folguedos nas aulas de Arte do Ensino Médio. Reúne fichas de 43 manifestações populares de Alagoas, Pernambuco e Sergipe, com origem, época, figuras, instrumentos, partes e fontes, e um modo para a turma inventar a própria brincadeira.</p><p>O grupo escolhe as figuras, estuda os figurinos (com indicação do que está descrito em fonte e do que é proposta do app), desenha a roda, os cordões ou o cortejo, vê a animação, organiza as partes e as toadas e baixa um documento em Word e uma imagem. Aquilo que as fontes não descrevem vira roteiro de perguntas para mestres e brincantes. O app não reproduz letras de toadas.</p><p>Acesse: https://gomesreuel.github.io/brincantes/</p>",
+  "creators": [
+    {
+      "name": "Silva, Reuel Gomes da"
+    }
+  ],
+  "keywords": [
+    "folguedos",
+    "cultura popular",
+    "ensino de arte",
+    "Alagoas",
+    "Pernambuco",
+    "Sergipe",
+    "figurino",
+    "Ensino Médio",
+    "aplicativo web"
+  ],
+  "language": "por",
+  "license": "MIT",
+  "notes": "Código sob licença MIT; textos e materiais didáticos sob CC BY-SA 4.0. Desenvolvido com mediação do Claude (Anthropic)."
+}
